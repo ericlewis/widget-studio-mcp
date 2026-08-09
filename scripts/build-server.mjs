@@ -3,8 +3,9 @@
  * Bundles the server and the script-facing library modules into
  * self-contained ESM files under dist/. This is what makes a plugin-cache
  * install work with no `npm install`: plugins are copied without
- * node_modules, so dist/ must carry every runtime dependency. Only
- * `playwright` stays external (optional, loaded dynamically by image.ts).
+ * node_modules, so dist/ must carry every runtime dependency. Nothing stays
+ * external: the .ttf/.wasm binary loaders embed the Inter fonts and the resvg
+ * rasterizer, so the satori-based PNG renderer ships inside dist/ too.
  */
 import { build } from "esbuild";
 import { chmodSync } from "node:fs";

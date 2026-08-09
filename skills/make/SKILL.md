@@ -1,7 +1,7 @@
 ---
 name: make
 description: Creates and displays rich UI widgets (cards, dashboards, task lists, charts, forms, tables, boarding passes, receipts) inline in the conversation by prompting the Widget Studio generator. Use when the user asks for a widget, a visual card, a rendered summary of data, "show me X as a widget/card/chart", or when a small polished visual would communicate results better than text. Renders as interactive UI in MCP Apps hosts, or as a PNG image anywhere else.
-compatibility: Requires the widget-studio MCP server (bundled with this plugin) or Node 20+ for the CLI fallback.
+compatibility: Node 20+. The bundled MCP server is optional — it adds interactive inline widgets in MCP Apps hosts.
 ---
 
 # Widget Studio
@@ -63,10 +63,10 @@ These rules are empirical, from probing the live service:
 
 ## Iterating
 
-- **Structural changes → regenerate.** The service is stateless: each prompt is
-  the complete spec. Restate everything you want kept, plus the changes —
-  anything unstated drifts.
-- **Trivial tweaks → `display_widget`.** Edit the generated `widget` tree
+- **Regenerating:** the service is stateless — each prompt is the complete
+  spec. Restate everything you want kept, plus the changes; anything unstated
+  drifts.
+- **Tweaking:** edit the generated `widget` tree
   (see [references/chatkit-widgets.md](references/chatkit-widgets.md) for the
   schema) and re-display. Edit the tree, not `state` — the tree is already
   hydrated.

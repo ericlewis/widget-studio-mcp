@@ -27,9 +27,8 @@ kind), use `/widget-studio:make` instead — regenerate with a fuller prompt.
    - MCP tools available: call `display_widget` with the edited tree serialized
      as a JSON string (instant;
      inline UI or PNG handled automatically).
-   - Otherwise: `widget-render --in edited.json --png widget.png` (on PATH in
-     plugin sessions; in a bare checkout `node scripts/render-widget.mjs`) and
-     show the PNG.
+   - Otherwise: `widget-render --in edited.json --png widget.png` and show
+     the PNG (CLI location and variants: `/widget-studio:preview`).
 4. **Verify** the render before presenting: the change is applied, and nothing
    else moved.
 

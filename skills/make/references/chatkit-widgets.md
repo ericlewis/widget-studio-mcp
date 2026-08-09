@@ -113,7 +113,7 @@ Progress bar (two flex-ratio Boxes; here 130 s elapsed of 355 s):
   {"type": "Box", "flex": 225, "height": 5, "background": "surface-tertiary", "radius": "full"}]}
 ```
 
-## Authoring tips
+## Editing tips
 
 - Prefer `size: "sm"` or `"md"` cards; keep trees shallow and scannable.
 - Use semantic color tokens over raw hex so light/dark themes both look right.

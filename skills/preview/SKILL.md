@@ -5,8 +5,9 @@ description: Renders a ChatKit widget JSON file to a PNG image or a self-contain
 
 # Preview a widget file
 
-Renders saved widget JSON (a bare tree or `{"name", "widget"}` — the format
-`generate_widget`/`widget-generate --out` produces) without calling any API.
+Renders saved widget JSON (a bare tree, or any JSON with a `widget` field —
+`generate_widget`/`widget-generate --out` output works as-is) without calling
+any API.
 
 The CLI is `widget-render`, on PATH in plugin sessions (bare checkout:
 `node scripts/render-widget.mjs` from the repo).

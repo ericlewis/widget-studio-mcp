@@ -11,7 +11,8 @@
  * Options:
  *   --in <file>     Widget JSON file ("-" or omitted = stdin). Accepts either a
  *                   bare widget tree or {"name": "...", "widget": {...}}.
- *   --out <file>    PNG output path (default: widget.png).
+ *   --out <file>    PNG output path (default: widget.png; skipped when only
+ *                   --html is given). --png is accepted as an alias.
  *   --html <file>   Also write a standalone self-contained HTML preview.
  *   --theme <mode>  light (default) or dark.
  *   --name <name>   Widget display name.

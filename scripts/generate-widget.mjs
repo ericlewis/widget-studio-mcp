@@ -7,7 +7,7 @@
  *   node scripts/generate-widget.mjs --prompt "a weather card for Tokyo, 18°C rain"
  *   node scripts/generate-widget.mjs --prompt "..." --out result.json --png widget.png --widget-file card.widget
  *
- * Output (stdout or --out): {"name", "widget", "state", "widgetJSX", "template"}
+ * Output (stdout or --out): {"name", "widget", "state", "widgetJSX", "template", "schema"}
  * Takes ~20-60 s (the API is LLM-backed).
  */
 import { writeFileSync } from "node:fs";

@@ -4,6 +4,7 @@
  * into a .widget file — the Widget Studio editor's import/export format.
  *
  * Usage: node scripts/export-widget.mjs --in result.json [--out name.widget]
+ * ("-" or omitted --in reads stdin; --out defaults to <widget-name>.widget)
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";

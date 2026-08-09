@@ -13,12 +13,14 @@ Are `generate_widget` / `display_widget` tools available in this session?
 
 - Yes → call `display_widget` with a minimal card
   (`{"type":"Card","children":[{"type":"Text","value":"doctor ok"}]}`).
-  A rendered result (inline or PNG) proves the server and renderer
+  A rendered result (inline or PNG) proves the server end-to-end
   (inline-only is normal in MCP Apps hosts — check 2 covers the PNG path).
-- No → the plugin's MCP server isn't connected. Check it's installed and
-  enabled (`claude plugin list`, or the `mcpServers` entry if registered
-  manually), then have the user restart the session — servers connect at
-  session start.
+- No → the MCP server isn't connected. The skills and CLI
+  (`widget-generate` / `widget-render`) work without it — the server adds
+  interactive inline widgets in MCP Apps hosts. To connect it: check the
+  plugin is installed and enabled (`claude plugin list`, or the `mcpServers`
+  entry if registered manually), then have the user restart the session —
+  servers connect at session start.
 
 ## 2. PNG rendering (CLI path)
 
@@ -30,9 +32,10 @@ echo '{"type":"Card","children":[{"type":"Text","value":"doctor"}]}' | widget-re
 
 - If `widget-render` isn't on PATH, run the script directly from the install:
   `node "${CLAUDE_PLUGIN_ROOT:-<path-to-repo>}/scripts/render-widget.mjs"`.
-- Rendering is fully self-contained (satori + WASM rasterizer bundled in
-  dist/) — no browser or native dependencies. A failure here means dist/ is
-  missing or stale: rebuild with `npm install && npm run build`.
+- Rendering is fully self-contained (satori + resvg WASM + fonts bundled in
+  dist/) — no browser or native dependencies. dist/ ships with the plugin, so
+  a failure means the install is incomplete: reinstall or update the plugin.
+  In a dev checkout, rebuild with `npm install && npm run build`.
 
 ## 3. Generator API reachability
 
@@ -47,7 +50,8 @@ curl -sS -m 15 -X POST https://widgets.chatkit.studio/convert-widget-to-file \
 
 A JSON response containing `"template"` means the hosted service is reachable.
 Timeouts or 5xx → the generator is down or blocked; widgets can still be
-tweaked/previewed locally, but `generate_widget` will fail — say so.
+tweaked/previewed locally, but generation (`generate_widget` /
+`widget-generate`) will fail — say so.
 
 ## 4. Report
 
