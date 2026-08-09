@@ -1,0 +1,21 @@
+{
+  "name": "Release Notes",
+  "widget": {
+    "type": "Card",
+    "size": "md",
+    "status": { "text": "v2.4.0 · released Aug 8, 2026", "icon": "confetti" },
+    "children": [
+      { "type": "Row", "children": [
+        { "type": "Title", "value": "What's new", "size": "md" },
+        { "type": "Spacer" },
+        { "type": "Badge", "label": "stable", "color": "success", "variant": "outline" }
+      ]},
+      { "type": "Markdown", "value": "**Highlights**\n\n- New *widget rendering* engine — 2x faster\n- `display_widget` tool for instant re-renders\n- Dark mode fixes\n\n1. Upgrade with `npm install widget-studio-mcp@latest`\n2. Restart your MCP host" },
+      { "type": "Divider" },
+      { "type": "Row", "gap": 2, "children": [
+        { "type": "Icon", "name": "book-open", "size": "sm", "color": "secondary" },
+        { "type": "Caption", "value": "Full changelog in the repo" }
+      ]}
+    ]
+  }
+}

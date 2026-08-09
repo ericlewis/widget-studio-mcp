@@ -1,0 +1,43 @@
+{
+  "name": "Q2 Sales Dashboard",
+  "widget": {
+    "type": "Card",
+    "size": "md",
+    "children": [
+      { "type": "Row", "children": [
+        { "type": "Title", "value": "Q2 Sales", "size": "lg" },
+        { "type": "Spacer" },
+        { "type": "Badge", "label": "+12% QoQ", "color": "success" }
+      ]},
+      { "type": "Row", "gap": 6, "children": [
+        { "type": "Col", "gap": 0, "children": [
+          { "type": "Caption", "value": "Revenue" },
+          { "type": "Title", "value": "$1.24M", "size": "xl" }
+        ]},
+        { "type": "Col", "gap": 0, "children": [
+          { "type": "Caption", "value": "Deals" },
+          { "type": "Title", "value": "87", "size": "xl" }
+        ]},
+        { "type": "Col", "gap": 0, "children": [
+          { "type": "Caption", "value": "Win rate" },
+          { "type": "Title", "value": "34%", "size": "xl" }
+        ]}
+      ]},
+      { "type": "Divider" },
+      { "type": "Chart",
+        "height": 200,
+        "data": [
+          { "month": "Apr", "revenue": 380, "target": 360 },
+          { "month": "May", "revenue": 405, "target": 400 },
+          { "month": "Jun", "revenue": 455, "target": 430 }
+        ],
+        "series": [
+          { "type": "bar", "label": "Revenue ($k)", "dataKey": "revenue", "color": "blue" },
+          { "type": "line", "label": "Target", "dataKey": "target", "color": "orange" }
+        ],
+        "xAxis": "month",
+        "showLegend": true
+      }
+    ]
+  }
+}

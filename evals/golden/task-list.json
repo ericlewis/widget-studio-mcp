@@ -1,0 +1,112 @@
+{
+  "name": "Task List",
+  "widget": {
+    "type": "ListView",
+    "children": [
+      {
+        "type": "ListViewItem",
+        "key": "t1",
+        "gap": 3,
+        "align": "center",
+        "children": [
+          {
+            "type": "Badge",
+            "label": "in progress",
+            "color": "info"
+          },
+          {
+            "type": "Text",
+            "value": "Design landing page",
+            "size": "sm",
+            "weight": "semibold"
+          },
+          {
+            "type": "Spacer"
+          },
+          {
+            "type": "Caption",
+            "value": "Due Aug 12, 2026"
+          }
+        ]
+      },
+      {
+        "type": "ListViewItem",
+        "key": "t2",
+        "gap": 3,
+        "align": "center",
+        "children": [
+          {
+            "type": "Badge",
+            "label": "done",
+            "color": "success"
+          },
+          {
+            "type": "Text",
+            "value": "Set up analytics",
+            "size": "sm",
+            "weight": "semibold"
+          },
+          {
+            "type": "Spacer"
+          },
+          {
+            "type": "Caption",
+            "value": "Due Aug 5, 2026"
+          }
+        ]
+      },
+      {
+        "type": "ListViewItem",
+        "key": "t3",
+        "gap": 3,
+        "align": "center",
+        "children": [
+          {
+            "type": "Badge",
+            "label": "blocked",
+            "color": "danger"
+          },
+          {
+            "type": "Text",
+            "value": "Legal review",
+            "size": "sm",
+            "weight": "semibold"
+          },
+          {
+            "type": "Spacer"
+          },
+          {
+            "type": "Caption",
+            "value": "Due Aug 14, 2026"
+          }
+        ]
+      },
+      {
+        "type": "ListViewItem",
+        "key": "t4",
+        "gap": 3,
+        "align": "center",
+        "children": [
+          {
+            "type": "Badge",
+            "label": "in progress",
+            "color": "info"
+          },
+          {
+            "type": "Text",
+            "value": "Launch checklist",
+            "size": "sm",
+            "weight": "semibold"
+          },
+          {
+            "type": "Spacer"
+          },
+          {
+            "type": "Caption",
+            "value": "Due Aug 20, 2026"
+          }
+        ]
+      }
+    ]
+  }
+}

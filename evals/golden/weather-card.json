@@ -1,0 +1,53 @@
+{
+  "name": "Weather: San Francisco",
+  "widget": {
+    "type": "Card",
+    "size": "sm",
+    "children": [
+      {
+        "type": "Row",
+        "gap": 3,
+        "align": "center",
+        "children": [
+          {
+            "type": "Box",
+            "size": 40,
+            "background": "yellow-300",
+            "radius": "full",
+            "align": "center",
+            "justify": "center",
+            "children": [
+              {
+                "type": "Icon",
+                "name": "sparkle",
+                "size": "xl",
+                "color": "white"
+              }
+            ]
+          },
+          {
+            "type": "Col",
+            "gap": 0,
+            "children": [
+              {
+                "type": "Text",
+                "value": "San Francisco",
+                "size": "sm",
+                "color": "secondary"
+              },
+              {
+                "type": "Title",
+                "value": "72°F",
+                "size": "3xl"
+              },
+              {
+                "type": "Caption",
+                "value": "Sunny"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

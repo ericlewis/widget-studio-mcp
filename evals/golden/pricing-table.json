@@ -1,0 +1,36 @@
+{
+  "name": "Pricing Comparison",
+  "widget": {
+    "type": "Card",
+    "size": "md",
+    "children": [
+      { "type": "Title", "value": "Plans", "size": "md" },
+      { "type": "Table", "children": [
+        { "type": "Table.Row", "header": true, "children": [
+          { "type": "Table.Cell", "children": [{ "type": "Text", "value": "Plan", "weight": "semibold" }] },
+          { "type": "Table.Cell", "children": [{ "type": "Text", "value": "Price", "weight": "semibold" }] },
+          { "type": "Table.Cell", "children": [{ "type": "Text", "value": "Seats", "weight": "semibold" }] },
+          { "type": "Table.Cell", "children": [{ "type": "Text", "value": "Support", "weight": "semibold" }] }
+        ]},
+        { "type": "Table.Row", "children": [
+          { "type": "Table.Cell", "children": [{ "type": "Text", "value": "Free" }] },
+          { "type": "Table.Cell", "children": [{ "type": "Text", "value": "$0" }] },
+          { "type": "Table.Cell", "children": [{ "type": "Text", "value": "1" }] },
+          { "type": "Table.Cell", "children": [{ "type": "Badge", "label": "community", "color": "secondary" }] }
+        ]},
+        { "type": "Table.Row", "children": [
+          { "type": "Table.Cell", "children": [{ "type": "Text", "value": "Pro" }] },
+          { "type": "Table.Cell", "children": [{ "type": "Text", "value": "$29/mo" }] },
+          { "type": "Table.Cell", "children": [{ "type": "Text", "value": "5" }] },
+          { "type": "Table.Cell", "children": [{ "type": "Badge", "label": "email", "color": "info" }] }
+        ]},
+        { "type": "Table.Row", "children": [
+          { "type": "Table.Cell", "children": [{ "type": "Text", "value": "Team" }] },
+          { "type": "Table.Cell", "children": [{ "type": "Text", "value": "$99/mo" }] },
+          { "type": "Table.Cell", "children": [{ "type": "Text", "value": "Unlimited" }] },
+          { "type": "Table.Cell", "children": [{ "type": "Badge", "label": "priority", "color": "success" }] }
+        ]}
+      ]}
+    ]
+  }
+}

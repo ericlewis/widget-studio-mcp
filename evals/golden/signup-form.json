@@ -1,0 +1,27 @@
+{
+  "name": "Event Signup",
+  "widget": {
+    "type": "Card",
+    "size": "sm",
+    "children": [
+      { "type": "Title", "value": "Register for DevConf", "size": "md" },
+      { "type": "Caption", "value": "Sept 14, 2026 · Austin, TX" },
+      { "type": "Form", "gap": 3, "onSubmitAction": { "type": "register", "payload": { "event": "devconf-2026" } },
+        "children": [
+          { "type": "Label", "value": "Full name", "fieldName": "attendee.name" },
+          { "type": "Input", "name": "attendee.name", "placeholder": "Ada Lovelace", "required": true },
+          { "type": "Label", "value": "Email", "fieldName": "attendee.email" },
+          { "type": "Input", "name": "attendee.email", "inputType": "email", "placeholder": "ada@example.com", "required": true },
+          { "type": "Label", "value": "Track", "fieldName": "track" },
+          { "type": "Select", "name": "track", "placeholder": "Choose a track", "block": true,
+            "options": [
+              { "value": "ai", "label": "AI & Agents" },
+              { "value": "web", "label": "Web Platform" },
+              { "value": "infra", "label": "Infrastructure" }
+            ]},
+          { "type": "Checkbox", "name": "newsletter", "label": "Email me updates", "defaultChecked": true },
+          { "type": "Button", "label": "Register", "style": "primary", "submit": true, "iconStart": "check" }
+        ]}
+    ]
+  }
+}
