@@ -1,0 +1,65 @@
+{
+  "skill_name": "make",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Show me a widget for today's weather in Paris: 24\u00b0C, partly cloudy, wind 12 km/h.",
+      "expected_output": "The Widget Studio generator is prompted with the widget kind and all three data points; the resulting card is rendered for the user (inline or PNG).",
+      "expectations": [
+        "The generator was used (generate_widget tool or generate-widget.mjs), not hand-authored JSON",
+        "The generator prompt names the widget kind and includes 24\u00b0C, partly cloudy, and 12 km/h",
+        "The rendered widget shows Paris, 24, and the condition",
+        "The widget was rendered for the user, not just described in text"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Make a widget comparing our three pricing plans: Free ($0, 1 seat), Pro ($29/mo, 5 seats), Team ($99/mo, unlimited seats).",
+      "expected_output": "Generator prompted with all plan data and a table layout hint; rendered comparison shows all three plans.",
+      "expectations": [
+        "The generator was used with a prompt enumerating all three plans with prices and seats",
+        "The prompt includes a layout hint (e.g. 'as a table' or 'as comparison columns')",
+        "All three plans with correct prices appear in the rendered widget"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Visualize monthly signups as a widget: Jan 120, Feb 180, Mar 240, Apr 210, May 320, Jun 410.",
+      "expected_output": "Generator prompted for a chart with all six data points; rendered chart matches the data.",
+      "expectations": [
+        "The generator prompt asks for a chart and lists all six month/value pairs",
+        "The rendered chart shows six months with the rising trend and the Apr dip",
+        "The result was rendered for the user (inline or PNG)"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "That looks good but change the title to 'H1 Signups' and make the badge green.",
+      "expected_output": "Given an existing generated widget from earlier in the session, the small tweak is made by editing the widget JSON directly (using the ChatKit reference) and re-displayed via display_widget or the render script \u2014 no 20-60s regeneration for a two-word change.",
+      "expectations": [
+        "The existing widget JSON was edited directly rather than regenerated from scratch",
+        "The title and badge color changes are both applied correctly",
+        "The updated widget was re-rendered for the user"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Create an RSVP form widget for my dinner party on Friday with name, number of guests, and dietary preference (none/vegetarian/vegan).",
+      "expected_output": "Generator prompted with the form fields, options, and an action name; rendered form has the inputs and a submit button.",
+      "expectations": [
+        "The generator was used with a prompt listing every field and the three dietary options",
+        "The rendered form shows name input, guest count, dietary select, and a submit button"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "I'm in a terminal-only session. Show my test results as a widget: 42 passed, 3 failed, 1 skipped.",
+      "expected_output": "Generator prompted with the counts and status coloring; PNG rendered via scripts and surfaced to the user, since no interactive host is available.",
+      "expectations": [
+        "The generator was used and the PNG path (render script or --png flag) produced an image instead of assuming inline rendering",
+        "Pass/fail/skip counts appear, visually distinguished (e.g. success-green for passed, danger-red for failed, a muted tone for skipped)",
+        "The PNG was attached or its path clearly given to the user"
+      ]
+    }
+  ]
+}

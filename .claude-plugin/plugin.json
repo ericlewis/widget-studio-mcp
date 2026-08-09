@@ -1,0 +1,15 @@
+{
+  "name": "widget-studio",
+  "displayName": "Widget Studio",
+  "version": "0.2.0",
+  "description": "Generate and display rich inline UI widgets (cards, lists, charts, forms, tables) in conversations — via MCP Apps in capable hosts, PNG images elsewhere.",
+  "author": { "name": "Eric Lewis" },
+  "license": "MIT",
+  "keywords": ["widgets", "chatkit", "mcp-apps", "ui", "charts"],
+  "mcpServers": {
+    "widget-studio": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/dist/index.js"]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "widget-studio",
+  "owner": { "name": "Eric Lewis" },
+  "plugins": [
+    {
+      "name": "widget-studio",
+      "source": "./",
+      "description": "Generate and display rich inline UI widgets (cards, lists, charts, forms, tables) in conversations."
+    }
+  ]
+}
