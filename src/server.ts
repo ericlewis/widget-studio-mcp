@@ -7,9 +7,12 @@ import {
   RESOURCE_MIME_TYPE,
 } from "@modelcontextprotocol/ext-apps/server";
 import { z } from "zod";
-import { WidgetStudioClient } from "./widget-studio.js";
+import { writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { WidgetStudioClient, type GeneratedWidget } from "./widget-studio.js";
 import { renderTemplate, type WidgetNode } from "./template.js";
 import { imageRenderingUnavailableReason, renderWidgetPNG } from "./image.js";
+import { buildWidgetFile, widgetFileName } from "./widget-file.js";
 
 const WIDGET_RESOURCE_URI = "ui://widget-studio/widget.html";
 
@@ -68,9 +71,17 @@ async function widgetResult(
   }
   content.push({ type: "text", text: summary });
 
+  // structuredContent is the UI's data channel. For clients that did not
+  // advertise the MCP Apps capability it is dead weight — worse, Codex drops
+  // the content[] blocks (text AND the PNG) whenever structuredContent is
+  // present — so omit it for non-UI clients. In "always" mode (stateless HTTP,
+  // capabilities unknowable per-request) keep both and attach the PNG too;
+  // hosts that mount the widget ignore the extra image.
+  if (!clientRendersApps && imageMode !== "always") {
+    return { content };
+  }
   return {
     content,
-    // structuredContent is the UI's data channel; the iframe renders `widget`.
     structuredContent: { name, widget, state, ...extra },
   };
 }
@@ -78,6 +89,10 @@ async function widgetResult(
 export function createServer(imageMode: ImageMode = resolveImageMode("auto")): McpServer {
   const server = new McpServer({ name: "widget-studio", version: packageVersion() });
   const client = new WidgetStudioClient();
+  // Recent generations, so export_widget can work from an id alone. Bounded;
+  // in stateless HTTP mode each request gets a fresh (empty) cache, so remote
+  // callers pass the fields explicitly instead.
+  const generations = new Map<string, { generated: GeneratedWidget; widget: WidgetNode }>();
 
   // Legacy Apps SDK aliases sit alongside the standard `_meta.ui` key so the
   // tools also render on older ChatGPT builds that predate native MCP Apps.
@@ -117,14 +132,35 @@ export function createServer(imageMode: ImageMode = resolveImageMode("auto")): M
     async ({ prompt }) => {
       const generated = await client.generateWidget(prompt);
       const widget = renderTemplate(generated.templateJSON, generated.state);
+      const generationId = `gen_${generations.size + 1}_${Date.now().toString(36)}`;
+      generations.set(generationId, { generated, widget });
+      if (generations.size > 20) {
+        const oldest = generations.keys().next().value;
+        if (oldest) generations.delete(oldest);
+      }
+      const widgetFile = buildWidgetFile({
+        name: generated.name,
+        widgetJSX: generated.widgetJSX,
+        templateJSON: generated.templateJSON,
+        state: generated.state,
+        schemaSource: generated.schema,
+        widget,
+      });
       return widgetResult(server, imageMode, {
         name: generated.name,
         widget,
         state: generated.state,
         summary:
-          `Generated widget "${generated.name}" — it is rendered inline for the user. ` +
+          `Generated widget "${generated.name}" (generationId: ${generationId}) — it is rendered inline for the user. ` +
           `Widget state: ${JSON.stringify(generated.state)}`,
-        extra: { widgetJSX: generated.widgetJSX, template: generated.templateJSON },
+        extra: {
+          widgetJSX: generated.widgetJSX,
+          template: generated.templateJSON,
+          schema: generated.schema,
+          generationId,
+          // Lets the iframe offer ".widget" download without a server roundtrip.
+          widgetFile: JSON.stringify(widgetFile, null, 2),
+        },
       });
     },
   );
@@ -178,8 +214,77 @@ export function createServer(imageMode: ImageMode = resolveImageMode("auto")): M
         name: widgetName,
         widget,
         state: {},
-        summary: `Displayed widget "${widgetName}" inline for the user.`,
+        summary:
+          `Displayed widget "${widgetName}" inline for the user. Content: ` +
+          widgetTextDigest(widget),
       });
+    },
+  );
+
+  server.registerTool(
+    "export_widget",
+    {
+      title: "Export a .widget file",
+      description:
+        "Export a generated widget as a .widget file — the Widget Studio editor's format " +
+        "(importable at widgets.chatkit.studio). Pass the generationId from a generate_widget " +
+        "result. Optionally pass a path to also write the file to disk (recommended in local " +
+        "sessions; defaults to <widget-name>.widget in the current directory when path is 'auto').",
+      inputSchema: {
+        generationId: z
+          .string()
+          .describe("The generationId returned by generate_widget in this session."),
+        path: z
+          .string()
+          .optional()
+          .describe(
+            "Where to write the file. 'auto' = <widget-name>.widget in the current directory; " +
+              "omit to skip writing and just return the file contents.",
+          ),
+      },
+      annotations: { readOnlyHint: false },
+    },
+    async ({ generationId, path }) => {
+      const entry = generations.get(generationId);
+      if (!entry) {
+        return {
+          content: [
+            {
+              type: "text" as const,
+              text:
+                `Unknown generationId "${generationId}". It must come from a generate_widget call in ` +
+                "this session (the cache holds the 20 most recent; stateless HTTP mode has no cache).",
+            },
+          ],
+          isError: true,
+        };
+      }
+      const { generated, widget } = entry;
+      const widgetFile = buildWidgetFile({
+        name: generated.name,
+        widgetJSX: generated.widgetJSX,
+        templateJSON: generated.templateJSON,
+        state: generated.state,
+        schemaSource: generated.schema,
+        widget,
+      });
+      const fileName = widgetFileName(generated.name);
+      const text = JSON.stringify(widgetFile, null, 2);
+      let summary = `Exported "${generated.name}" as a .widget file (importable in the Widget Studio editor).`;
+      if (path) {
+        const target = path === "auto" ? resolve(process.cwd(), fileName) : resolve(path);
+        writeFileSync(target, text);
+        summary += ` Written to ${target}.`;
+      }
+      return {
+        content: [
+          { type: "text" as const, text: summary },
+          {
+            type: "resource" as const,
+            resource: { uri: `file:///${fileName}`, mimeType: "application/json", text },
+          },
+        ],
+      };
     },
   );
 
@@ -194,13 +299,34 @@ export function createServer(imageMode: ImageMode = resolveImageMode("auto")): M
           uri: WIDGET_RESOURCE_URI,
           mimeType: RESOURCE_MIME_TYPE,
           text: loadWidgetHTML(),
-          _meta: { ui: { prefersBorder: false } },
+          _meta: { ui: { prefersBorder: false, permissions: { clipboardWrite: {} } } },
         },
       ],
     }),
   );
 
   return server;
+}
+
+/**
+ * Compact text digest of a widget tree — the spec requires meaningful text
+ * content on UI tools, and for some hosts text is the only surfaced channel.
+ */
+function widgetTextDigest(node: WidgetNode, limit = 320): string {
+  const parts: string[] = [];
+  const walk = (current: unknown): void => {
+    if (parts.join(" ").length > limit || current === null || typeof current !== "object") return;
+    const item = current as Record<string, unknown>;
+    for (const key of ["value", "label", "title", "alt"]) {
+      if (typeof item[key] === "string" && item[key]) parts.push(item[key] as string);
+    }
+    const children = item.children;
+    if (Array.isArray(children)) for (const child of children) walk(child);
+    else if (children && typeof children === "object") walk(children);
+  };
+  walk(node);
+  const digest = parts.join(" · ");
+  return digest.length > limit ? `${digest.slice(0, limit)}…` : digest || "(no text content)";
 }
 
 export function resolveImageMode(fallback: ImageMode): ImageMode {

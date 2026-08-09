@@ -41,7 +41,10 @@ async function startHTTP(port: number): Promise<void> {
       const raw = Buffer.concat(chunks).toString("utf8");
       const body = raw ? JSON.parse(raw) : undefined;
 
-      const server = createServer(resolveImageMode("never"));
+      // Stateless HTTP cannot see initialize-time capabilities, so gating is
+      // impossible — always attach the PNG (hosts that mount the widget
+      // ignore it; everyone else finally gets pixels). Override via env.
+      const server = createServer(resolveImageMode("always"));
       const transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
         enableJsonResponse: true,

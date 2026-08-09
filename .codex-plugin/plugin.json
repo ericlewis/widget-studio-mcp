@@ -1,0 +1,11 @@
+{
+  "name": "widget-studio",
+  "version": "0.2.0",
+  "description": "Generate and display rich UI widgets (cards, charts, forms, tables) from prompts via Widget Studio.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Widget Studio",
+    "category": "productivity"
+  }
+}

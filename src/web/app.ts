@@ -20,6 +20,8 @@ type SendFollowUp = (text: string) => void;
 
 const mount = document.getElementById("widget-root")!;
 let currentName = "widget";
+let currentPayload: WidgetPayload | undefined;
+let mcpApp: App | undefined;
 let sendFollowUp: SendFollowUp | undefined;
 
 function describeAction(action: WidgetAction, sourceLabel: string): string {
@@ -44,11 +46,99 @@ function showPayload(payload: WidgetPayload | undefined): void {
     return;
   }
   currentName = typeof payload.name === "string" && payload.name ? payload.name : "widget";
+  currentPayload = payload;
   try {
     renderWidget(payload.widget, mount, dispatch);
+    attachActionBar();
   } catch (error) {
     mount.innerHTML = `<div class="wk-error">Failed to render widget: ${String(error)}</div>`;
   }
+}
+
+// --- Action bar (copy / export) -------------------------------------------
+
+function toast(message: string): void {
+  const el = document.createElement("div");
+  el.className = "wk-toast";
+  el.textContent = message;
+  document.body.appendChild(el);
+  setTimeout(() => el.classList.add("wk-toast-visible"), 10);
+  setTimeout(() => {
+    el.classList.remove("wk-toast-visible");
+    setTimeout(() => el.remove(), 300);
+  }, 1800);
+}
+
+function fileSlug(): string {
+  const slug = currentName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return `${slug || "widget"}.widget`;
+}
+
+function blobDownload(fileName: string, text: string): void {
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = fileName;
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+async function exportWidgetFile(): Promise<void> {
+  const text = typeof currentPayload?.widgetFile === "string" ? currentPayload.widgetFile : undefined;
+  if (!text) return;
+  const fileName = fileSlug();
+  if (mcpApp) {
+    try {
+      await mcpApp.downloadFile({
+        contents: [
+          {
+            type: "resource",
+            resource: { uri: `file:///${fileName}`, mimeType: "application/json", text },
+          },
+        ],
+      });
+      toast(`Saved ${fileName}`);
+      return;
+    } catch {
+      // Host doesn't support ui/download-file; fall through to a blob download.
+    }
+  }
+  try {
+    blobDownload(fileName, text);
+    toast(`Downloading ${fileName}`);
+  } catch {
+    toast("Download not available in this host");
+  }
+}
+
+async function copyWidgetJSON(): Promise<void> {
+  if (!currentPayload?.widget) return;
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(currentPayload.widget, null, 2));
+    toast("Widget JSON copied");
+  } catch {
+    toast("Clipboard not available in this host");
+  }
+}
+
+function attachActionBar(): void {
+  if (!currentPayload?.widget) return;
+  const bar = document.createElement("div");
+  bar.className = "wk-actionbar";
+  const copyButton = document.createElement("button");
+  copyButton.type = "button";
+  copyButton.textContent = "Copy JSON";
+  copyButton.addEventListener("click", () => void copyWidgetJSON());
+  bar.appendChild(copyButton);
+  if (typeof currentPayload.widgetFile === "string") {
+    const exportButton = document.createElement("button");
+    exportButton.type = "button";
+    exportButton.textContent = "\u2913 .widget";
+    exportButton.title = "Export as a Widget Studio .widget file";
+    exportButton.addEventListener("click", () => void exportWidgetFile());
+    bar.appendChild(exportButton);
+  }
+  mount.appendChild(bar);
 }
 
 function payloadFromToolResult(result: { structuredContent?: unknown }): WidgetPayload | undefined {
@@ -61,6 +151,7 @@ function payloadFromToolResult(result: { structuredContent?: unknown }): WidgetP
 
 async function connectMcpApps(): Promise<void> {
   const app = new App({ name: "widget-studio", version: "0.1.0" });
+  mcpApp = app;
 
   app.ontoolresult = (result) => {
     showPayload(payloadFromToolResult(result));

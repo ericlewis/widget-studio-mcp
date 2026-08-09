@@ -51,7 +51,48 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-#widget-root { display: flex; justify-content: flex-start; padding: 2px; }
+#widget-root { display: flex; justify-content: flex-start; padding: 2px; position: relative; }
+
+.wk-actionbar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 10;
+}
+#widget-root:hover .wk-actionbar, .wk-actionbar:focus-within { opacity: 1; }
+.wk-actionbar button {
+  font-family: var(--wk-font);
+  font-size: 11px;
+  color: var(--wk-text-secondary);
+  background: var(--wk-surface-elevated);
+  border: 1px solid var(--wk-border-subtle);
+  border-radius: 7px;
+  padding: 3px 8px;
+  cursor: pointer;
+  box-shadow: var(--wk-shadow);
+}
+.wk-actionbar button:hover { color: var(--wk-text-primary); }
+
+.wk-toast {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translate(-50%, 6px);
+  background: var(--wk-text-primary);
+  color: var(--wk-surface);
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  z-index: 20;
+}
+.wk-toast-visible { opacity: 1; transform: translate(-50%, 0); }
 
 /* --- Roots ------------------------------------------------------------- */
 

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "widget-studio",
+  "version": "0.2.0",
+  "description": "Generate and display rich UI widgets (cards, charts, forms, tables) inline in conversations by prompting the Widget Studio generator.",
+  "skills": "./skills/",
+  "mcp": "./mcp.json"
+}

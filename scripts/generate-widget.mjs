@@ -5,7 +5,7 @@
  *
  * Usage:
  *   node scripts/generate-widget.mjs --prompt "a weather card for Tokyo, 18°C rain"
- *   node scripts/generate-widget.mjs --prompt "..." --out result.json --png widget.png
+ *   node scripts/generate-widget.mjs --prompt "..." --out result.json --png widget.png --widget-file card.widget
  *
  * Output (stdout or --out): {"name", "widget", "state", "widgetJSX", "template"}
  * Takes ~20-60 s (the API is LLM-backed).
@@ -41,6 +41,7 @@ const result = {
   state: generated.state,
   widgetJSX: generated.widgetJSX,
   template: generated.templateJSON,
+  schema: generated.schema,
 };
 
 const outPath = arg("--out");
@@ -50,6 +51,22 @@ if (outPath) {
   console.error(`Wrote ${outPath}`);
 } else {
   console.log(json);
+}
+
+const widgetFilePath = arg("--widget-file");
+if (widgetFilePath) {
+  const { buildWidgetFile, widgetFileName } = await import(path.join(root, "dist", "widget-file.js"));
+  const file = buildWidgetFile({
+    name: generated.name,
+    widgetJSX: generated.widgetJSX,
+    templateJSON: generated.templateJSON,
+    state: generated.state,
+    schemaSource: generated.schema,
+    widget,
+  });
+  const target = widgetFilePath === "auto" ? widgetFileName(generated.name) : widgetFilePath;
+  writeFileSync(target, JSON.stringify(file, null, 2));
+  console.error(`Wrote ${target}`);
 }
 
 const pngPath = arg("--png");

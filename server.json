@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ericlewis/widget-studio-mcp",
+  "description": "Generate and display rich UI widgets (cards, charts, forms, tables) inline in conversations via Widget Studio, with MCP Apps UI and PNG fallback.",
+  "repository": {
+    "url": "https://github.com/ericlewis/widget-studio-mcp",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "widget-studio-mcp",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

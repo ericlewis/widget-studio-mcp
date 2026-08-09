@@ -1,0 +1,10 @@
+{
+  "name": "widget-studio",
+  "plugins": [
+    {
+      "name": "widget-studio",
+      "source": { "source": "url", "url": "https://github.com/ericlewis/widget-studio-mcp.git", "ref": "main" },
+      "description": "Generate and display rich UI widgets inline in conversations."
+    }
+  ]
+}

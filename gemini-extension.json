@@ -1,0 +1,13 @@
+{
+  "name": "widget-studio",
+  "version": "0.2.0",
+  "description": "Generate and display rich UI widgets inline via Widget Studio (MCP tools + skills).",
+  "mcpServers": {
+    "widget-studio": {
+      "command": "node",
+      "args": [
+        "${extensionPath}/dist/index.js"
+      ]
+    }
+  }
+}
