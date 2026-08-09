@@ -9,6 +9,7 @@
   "main": "dist/index.js",
   "files": [
     "bin",
+    "assets",
     "dist",
     "scripts",
     "skills",
@@ -17,10 +18,13 @@
     "test",
     "tsconfig.json",
     "tsconfig.web.json",
-    ".claude-plugin"
+    ".claude-plugin",
+    "server.json",
+    "plugin.json",
+    "mcp.json"
   ],
   "scripts": {
-    "build": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.web.json && node scripts/build-web.mjs && node scripts/build-server.mjs",
+    "build": "node scripts/stamp-version.mjs && tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.web.json && node scripts/build-web.mjs && node scripts/build-server.mjs",
     "start": "node dist/index.js",
     "dev": "tsc --watch",
     "test": "npm run build && node test/smoke.mjs",
@@ -39,6 +43,8 @@
     "@huggingface/jinja": "^0.5.9",
     "@modelcontextprotocol/ext-apps": "^1.7.5",
     "@modelcontextprotocol/sdk": "^1.30.0",
+    "@resvg/resvg-wasm": "^2.6.2",
+    "satori": "^0.29.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
@@ -46,7 +52,10 @@
     "esbuild": "^0.28.2",
     "typescript": "^7.0.2"
   },
-  "optionalDependencies": {
-    "playwright": "^1.62.1"
-  }
+  "mcpName": "io.github.ericlewis/widget-studio-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ericlewis/widget-studio-mcp.git"
+  },
+  "homepage": "https://github.com/ericlewis/widget-studio-mcp#readme"
 }

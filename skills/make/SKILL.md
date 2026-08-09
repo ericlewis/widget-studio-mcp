@@ -1,6 +1,5 @@
 ---
 name: make
-argument-hint: "[description of the widget and its data]"
 description: Creates and displays rich UI widgets (cards, dashboards, task lists, charts, forms, tables, boarding passes, receipts) inline in the conversation by prompting the Widget Studio generator. Use when the user asks for a widget, a visual card, a rendered summary of data, "show me X as a widget/card/chart", or when a small polished visual would communicate results better than text. Renders as interactive UI in MCP Apps hosts, or as a PNG image anywhere else.
 compatibility: Requires the widget-studio MCP server (bundled with this plugin) or Node 20+ for the CLI fallback.
 ---
@@ -73,27 +72,27 @@ These rules are empirical, from probing the live service:
   hydrated.
 - Widget actions (button clicks, form submits) arrive as user messages in
   interactive hosts — handle them in your next turn.
+- **Save / share:** `export_widget` with the generationId from a generate result
+  writes a `.widget` file — importable in the Widget Studio editor at
+  widgets.chatkit.studio (CLI: `widget-generate --widget-file card.widget`, or
+  `widget-export --in saved.json`). In interactive hosts the rendered widget
+  also has a hover action bar with "⤓ .widget" and "Copy JSON".
 
-## Fallback: no MCP tools in this session
+## No MCP tools? The CLI is the full capability
 
-The same capability exists as CLI executables — `widget-generate` and
-`widget-render`, on PATH when installed as a Claude Code plugin (in a bare
-checkout: `node scripts/generate-widget.mjs` / `node scripts/render-widget.mjs`
-from the repo):
+The MCP server is optional — `widget-generate` and `widget-render` deliver the
+complete generate→render loop (on PATH when installed as a plugin; in a bare
+checkout: `node scripts/generate-widget.mjs` / `node scripts/render-widget.mjs`):
 
 ```bash
 widget-generate --prompt "<prompt>" --out widget.json --png widget.png
 ```
 
-Then show/attach the PNG (2x scale, light theme by default). Variants via
-`widget-render` on the saved JSON: `--theme dark` for a dark PNG, or
-`--html preview.html` for a self-contained file that opens in any browser.
-
-PNG rendering needs playwright once; if it reports missing:
-
-```bash
-cd "${CLAUDE_PLUGIN_DATA:-.}" && npm install playwright && npx playwright install chromium
-```
+Then **show the PNG to the user** — read/attach it so it appears inline in the
+conversation (2x scale, light theme by default). Variants via `widget-render`
+on the saved JSON: `--theme dark` for a dark PNG, or `--html preview.html` for
+a self-contained file that opens in any browser. PNG rendering is bundled
+(pure JS/WASM) — no browser, no installs.
 
 ## Quality bar
 

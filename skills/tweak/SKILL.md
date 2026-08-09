@@ -1,6 +1,5 @@
 ---
 name: tweak
-argument-hint: "[what to change about the widget]"
 description: Makes small edits to an existing widget — change a label, value, color, badge, or list item — and re-displays it instantly, without a 20-60s regeneration. Use when the user asks to adjust, fix, restyle, or update part of a widget that was already generated or exists as JSON.
 ---
 
