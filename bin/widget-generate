@@ -1,0 +1,3 @@
+#!/usr/bin/env node
+// Self-locating wrapper: the script resolves the repo root from its own path.
+import(new URL("../scripts/generate-widget.mjs", import.meta.url));
